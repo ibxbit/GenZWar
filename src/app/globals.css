@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Pure black base ── */
+  --color-background: #000000;
+  --color-foreground: #FFFFFF;
+  --color-surface: #0a0a0a;
+  --color-surface-2: #111111;
+  --color-border: rgba(255, 255, 255, 0.15);
+
+  /* ── Neon war palette ── */
+  --color-neon-red: #FF3131;
+  --color-neon-orange: #FF5E00;
+  --color-neon-magenta: #FF00D4;
+  --color-electric-blue: #00D1FF;
+  --color-neon-cyan: #00FFFF;
+  --color-neon-green: #00FF87;
+  --color-cyber-gray: #0D0D0D;
+  --color-glass: rgba(0, 0, 0, 0.85);
+}
+
+:root {
+  --background: #000000;
+  --foreground: #FFFFFF;
+}
+
+/* ── Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow: hidden;
+  font-family: var(--font-jetbrains-mono), 'Courier New', monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Custom scrollbar ── */
+.custom-scrollbar {
+  overflow-y: auto;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 49, 49, 0.25);
+  border-radius: 999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 49, 49, 0.5);
+}
+
+/* Override global scrollbar too */
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Glassmorphism ── */
+.glass-panel {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: border-color 0.2s;
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ── Glow text ── */
+.text-glow-red {
+  text-shadow: 0 0 12px rgba(255, 49, 49, 0.6);
+}
+
+.text-glow-orange {
+  text-shadow: 0 0 12px rgba(255, 94, 0, 0.6);
+}
+
+.text-glow-blue {
+  text-shadow: 0 0 12px rgba(0, 209, 255, 0.6);
+}
+
+/* ── Scanline overlay ── */
+.scanlines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.012) 2px,
+      rgba(255, 255, 255, 0.012) 4px);
+  z-index: 9999;
+}
